@@ -48,9 +48,11 @@ html.lenis body {
   color: var(--color-ink);
 }
 
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
 /* Blueprint grid: a fine 24px grid and a heavier 120px grid, like drafting film */
@@ -140,4 +142,201 @@ html.lenis body {
     width: max-content;
     margin-inline: auto;
   }
+}
+
+/* ---------------------------------------------------------------- global details */
+
+.sd-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* The custom cursor replaces the system one, except where you type */
+html.sd-cursor,
+html.sd-cursor * {
+  cursor: none !important;
+}
+
+html.sd-cursor input,
+html.sd-cursor textarea {
+  cursor: text !important;
+}
+
+/* The contact form's page: fainter rules than the notebook, so labels stay readable */
+.sd-notebook {
+  background-image:
+    linear-gradient(to right, transparent 55px, rgb(207 95 76 / 0.3) 55px, rgb(207 95 76 / 0.3) 56px, transparent 56px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgb(150 170 210 / 0.16) 31px 32px);
+}
+
+@media (min-width: 640px) {
+  .sd-notebook {
+    background-image:
+      linear-gradient(to right, transparent 67px, rgb(207 95 76 / 0.3) 67px, rgb(207 95 76 / 0.3) 68px, transparent 68px),
+      repeating-linear-gradient(to bottom, transparent 0 31px, rgb(150 170 210 / 0.16) 31px 32px);
+  }
+}
+
+/* ------------------------------------------------------------------ scrollbar
+ * The native bar is replaced by the ruler-and-pencil in fx/scrollbar.tsx.
+ * Each theme sets the same handful of colours; the parts read only these. */
+html.sd-scrollbar {
+  scrollbar-width: none;
+}
+html.sd-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sd-sb {
+  --sb-ruler: rgb(31 27 22 / 0.07);
+  --sb-tick: rgb(31 27 22 / 0.38);
+  --sb-edge: rgb(31 27 22 / 0.22);
+  --sb-line: #1f1b16;
+  --sb-eraser: #e98a8a;
+  --sb-ferrule: #b9b2a6;
+  --sb-f1: #ffbe4d;
+  --sb-f2: #ffae21;
+  --sb-f3: #e59612;
+  --sb-wood: #f3d9ae;
+  --sb-tip: #1f1b16;
+  --sb-notch: #a27b54;
+  --sb-tag-bg: #1f1b16;
+  --sb-tag-fg: #f1ebe1;
+  --sb-shadow: rgb(31 27 22 / 0.35);
+}
+.sd-sb[data-theme='blueprint'] {
+  --sb-ruler: rgb(238 242 255 / 0.06);
+  --sb-tick: rgb(238 242 255 / 0.45);
+  --sb-edge: rgb(238 242 255 / 0.3);
+  --sb-line: #eef2ff;
+  --sb-eraser: transparent;
+  --sb-ferrule: transparent;
+  --sb-f1: transparent;
+  --sb-f2: rgb(238 242 255 / 0.12);
+  --sb-f3: transparent;
+  --sb-wood: transparent;
+  --sb-tip: #eef2ff;
+  --sb-notch: #ffae21;
+  --sb-tag-bg: #ffae21;
+  --sb-tag-fg: #1f1b16;
+  --sb-shadow: transparent;
+}
+.sd-sb[data-theme='ink'] {
+  --sb-ruler: rgb(241 235 225 / 0.05);
+  --sb-tick: rgb(241 235 225 / 0.3);
+  --sb-edge: rgb(241 235 225 / 0.18);
+  --sb-line: #f1ebe1;
+  --sb-eraser: #8c3b3b;
+  --sb-ferrule: #6f685e;
+  --sb-f1: #3a332b;
+  --sb-f2: #2b251f;
+  --sb-f3: #1a1612;
+  --sb-wood: #6b5a44;
+  --sb-tip: #f1ebe1;
+  --sb-notch: #ffae21;
+  --sb-tag-bg: #f1ebe1;
+  --sb-tag-fg: #1f1b16;
+  --sb-shadow: rgb(0 0 0 / 0.5);
+}
+
+/* The ruler: a faint strip with long ticks every 80px and short ones every 16px */
+.sd-sb-ruler {
+  border-left: 1px solid var(--sb-edge);
+  background-color: var(--sb-ruler);
+  background-image:
+    repeating-linear-gradient(to bottom, var(--sb-tick) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(to bottom, var(--sb-tick) 0 1px, transparent 1px 16px);
+  background-size: 9px 100%, 5px 100%;
+  background-position: left top, left top;
+  background-repeat: no-repeat;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+.sd-sb-pencil {
+  filter: drop-shadow(-2px 3px 3px var(--sb-shadow));
+  transition: filter 0.4s;
+}
+.sd-sb-pencil > span,
+.sd-sb-body > span {
+  transition: background-color 0.4s, border-color 0.4s;
+}
+.sd-sb-eraser {
+  background: var(--sb-eraser);
+  border: 1.5px solid var(--sb-line);
+  border-bottom: 0;
+}
+.sd-sb-ferrule {
+  background: var(--sb-ferrule);
+  border: 1.5px solid var(--sb-line);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 2px, var(--sb-line) 2px 2.6px);
+  background-blend-mode: multiply;
+}
+.sd-sb-body {
+  border-inline: 1.5px solid var(--sb-line);
+}
+.sd-sb-f1 { background: var(--sb-f1); }
+.sd-sb-f2 { background: var(--sb-f2); border-inline: 1px solid color-mix(in srgb, var(--sb-line) 35%, transparent); }
+.sd-sb-f3 { background: var(--sb-f3); }
+.sd-sb-wood {
+  fill: var(--sb-wood);
+  stroke: var(--sb-line);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  transition: fill 0.4s, stroke 0.4s;
+}
+.sd-sb-tip {
+  fill: var(--sb-tip);
+  transition: fill 0.4s;
+}
+.sd-sb-thumb {
+  cursor: grab;
+  transform-origin: 50% 0;
+}
+.sd-sb.is-dragging .sd-sb-thumb {
+  cursor: grabbing;
+}
+.sd-sb-notch {
+  background: var(--sb-notch);
+}
+.sd-sb-tag {
+  background: var(--sb-tag-bg);
+  color: var(--sb-tag-fg);
+  font-family: var(--font-courier), monospace;
+}
+
+/* Inner scroll areas (Lab terminal, Work strip on touch) */
+.sd-thin-scroll {
+  scrollbar-width: thin;
+}
+.sd-thin-scroll--ink {
+  scrollbar-color: #ffae21 rgb(241 235 225 / 0.08);
+}
+.sd-thin-scroll--chalk {
+  scrollbar-color: rgb(238 242 255 / 0.55) rgb(238 242 255 / 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-sb-ruler,
+  .sd-sb-pencil,
+  .sd-sb-pencil > span,
+  .sd-sb-body > span,
+  .sd-sb-wood,
+  .sd-sb-tip {
+    transition: none;
+  }
+}
+
+/* Scroll held while the preloader or the hero intro plays */
+html.sd-locked,
+html.sd-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.sd-locked body {
+  touch-action: none;
 }

@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Big_Shoulders, Courier_Prime } from 'next/font/google'
 import { SmoothScroll } from '@/components/smooth-scroll'
+import { Cursor } from '@/components/fx/cursor'
+import { SoundToggle } from '@/components/fx/effects'
+import { Scrollbar } from '@/components/fx/scrollbar'
+import { Konami } from '@/components/fx/konami'
 import './globals.css'
 
 const courier = Courier_Prime({
@@ -38,6 +42,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang='en' className={`${courier.variable} ${shoulders.variable}`}>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
+        {/* Paper grain over the whole site */}
+        <div aria-hidden className='sd-grain' />
+        <Scrollbar />
+        <SoundToggle />
+        <Cursor />
+        <Konami />
       </body>
     </html>
   )

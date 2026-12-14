@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Henry, { ExperienceBadge, MarkerHighlight, NoWrap, SoftBreak, type HenryExperience } from '@/components/ui/henry'
 import { Preloader } from '@/components/sections/preloader'
 import { PARTNERS, PartnerPortrait } from '@/components/sections/partner-portrait'
+import { setScrollLock } from '@/components/smooth-scroll'
 
 const DARSH: HenryExperience = {
   label: 'Darsh Bhalodi',
@@ -70,11 +71,28 @@ export function ShivamHero() {
   const [run, setRun] = useState(0)
   const docked = useDocked(wrapRef, run)
 
+  // Hold the page on the hero while the greeting types, and let go once it docks into the nav.
+  // Only when the hero is on screen (a reload halfway down the page is not held), and never for
+  // longer than a few seconds, so a stalled intro can't trap anyone.
+  useEffect(() => {
+    if (docked || window.scrollY > window.innerHeight * 0.5) {
+      setScrollLock('hero-intro', false)
+      return
+    }
+    window.scrollTo(0, 0)
+    setScrollLock('hero-intro', true)
+    const failsafe = window.setTimeout(() => setScrollLock('hero-intro', false), 9000)
+    return () => {
+      window.clearTimeout(failsafe)
+      setScrollLock('hero-intro', false)
+    }
+  }, [docked, run])
+
   return (
     <>
       <Preloader onReveal={played => played && setRun(r => r + 1)} />
 
-      <div id='home' ref={wrapRef} className='sd-hero bg-paper relative overflow-clip'>
+      <div id='home' data-sb-theme='paper' data-sb-label='Home' ref={wrapRef} className='sd-hero bg-paper relative overflow-clip'>
         {/* Laptops and up: the partners stand either side of the copy, drawn on the same sheet */}
         <div key={`figures-${run}`} className='pointer-events-none absolute inset-0 hidden lg:block'>
           <PartnerPortrait
@@ -133,7 +151,7 @@ export function ShivamHero() {
         />
 
         {/* Phones and tablets: the pair side by side, tap a sketch to see the photo */}
-        <div id='about' className='nb-paper relative isolate px-3 pb-16 sm:px-10 lg:hidden' style={{ '--nb-grain': 0.45 } as React.CSSProperties}>
+        <div className='nb-paper relative isolate px-3 pb-16 sm:px-10 lg:hidden' style={{ '--nb-grain': 0.45 } as React.CSSProperties}>
           <div className='relative grid grid-cols-2 gap-2 pt-6 sm:gap-8'>
             <PartnerPortrait partner={DARSH_FIG} side='left' reveal='tap' play={docked} delay={0.2} />
             <PartnerPortrait partner={AYUSH_FIG} side='right' reveal='tap' play={docked} delay={0.45} stamp />
