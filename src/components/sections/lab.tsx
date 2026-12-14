@@ -149,7 +149,7 @@ export function Lab() {
   }
 
   return (
-    <section id='lab' aria-labelledby='lab-title' className='bg-paper relative overflow-hidden py-24 sm:py-32'>
+    <section id='lab' data-sb-theme='paper' data-sb-label='Lab' aria-labelledby='lab-title' className='bg-paper relative overflow-hidden py-24 sm:py-32'>
       <div className='mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:px-[clamp(48px,5.9vw,112px)]'>
         <div className='relative'>
           <p className='text-label text-sm'>Lab</p>
@@ -182,7 +182,7 @@ export function Lab() {
               data-lenis-prevent
               role='log'
               aria-live='polite'
-              className='h-[min(420px,60vh)] overflow-y-auto px-5 py-4 text-[13.5px] leading-[1.7] whitespace-pre-wrap sm:text-[14.5px]'
+              className='sd-thin-scroll sd-thin-scroll--ink h-[min(420px,60vh)] overflow-y-auto px-5 py-4 text-[13.5px] leading-[1.7] whitespace-pre-wrap sm:text-[14.5px]'
             >
               {lines.map(line =>
                 line.kind === 'in' ? (

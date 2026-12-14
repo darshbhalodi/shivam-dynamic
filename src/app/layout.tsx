@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Big_Shoulders, Courier_Prime } from 'next/font/google'
 import { SmoothScroll } from '@/components/smooth-scroll'
 import { Cursor } from '@/components/fx/cursor'
-import { ScrollProgress, SoundToggle } from '@/components/fx/effects'
+import { SoundToggle } from '@/components/fx/effects'
+import { Scrollbar } from '@/components/fx/scrollbar'
 import { Konami } from '@/components/fx/konami'
 import './globals.css'
 
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll>{children}</SmoothScroll>
         {/* Paper grain over the whole site */}
         <div aria-hidden className='sd-grain' />
-        <ScrollProgress />
+        <Scrollbar />
         <SoundToggle />
         <Cursor />
         <Konami />

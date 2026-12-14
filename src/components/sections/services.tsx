@@ -222,7 +222,7 @@ export function Services() {
   const { scrollYProgress } = useScroll({ target: stackRef, offset: ['start start', 'end end'] })
 
   return (
-    <section id='services' aria-labelledby='services-title' className='bg-blueprint text-chalk relative'>
+    <section id='services' data-sb-theme='blueprint' data-sb-label='Services' aria-labelledby='services-title' className='bg-blueprint text-chalk relative'>
       <div aria-hidden className='bp-grid pointer-events-none absolute inset-0' />
 
       <div className='relative mx-auto max-w-[1500px] px-5 pt-24 sm:px-10 lg:px-[clamp(48px,5.9vw,112px)]'>

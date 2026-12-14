@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion, useScroll, useSpring, type Variants } from 'motion/react'
+import { motion, useReducedMotion, useSpring, type Variants } from 'motion/react'
 import { Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react'
 import { soundStore, useSoundEnabled } from '@/lib/sound'
@@ -146,32 +146,6 @@ export function TornEdge({ color, seed = 11, className = '' }: { color: string; 
   )
 }
 
-/* ------------------------------------------------------------ scroll progress */
-
-/** Reading progress as a pencil line down the right edge of the window. */
-export function ScrollProgress() {
-  const { scrollYProgress } = useScroll()
-  const length = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 })
-  return (
-    <svg
-      aria-hidden
-      viewBox='0 0 8 1000'
-      preserveAspectRatio='none'
-      className='pointer-events-none fixed top-0 right-[5px] z-[80] h-dvh w-[8px] mix-blend-difference'
-    >
-      <motion.path
-        d='M4 0 C 6 120, 2 260, 4 380 S 6 640, 3 780 S 4 940, 4 1000'
-        stroke='#ffffff'
-        strokeOpacity='0.75'
-        strokeWidth='2'
-        fill='none'
-        vectorEffect='non-scaling-stroke'
-        style={{ pathLength: length }}
-      />
-    </svg>
-  )
-}
-
 /* -------------------------------------------------------------- sound toggle */
 
 export function SoundToggle() {
@@ -185,7 +159,7 @@ export function SoundToggle() {
       type='button'
       onClick={() => soundStore.set(!on)}
       aria-pressed={on}
-      className='bg-paper/90 text-ink border-ink/20 fixed right-5 bottom-5 z-[85] flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs shadow-[0_6px_20px_-10px_rgb(0_0_0/0.45)] backdrop-blur-sm'
+      className='bg-paper/90 text-ink border-ink/20 fixed right-5 bottom-5 z-[85] lg:right-10 flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs shadow-[0_6px_20px_-10px_rgb(0_0_0/0.45)] backdrop-blur-sm'
     >
       {on ? <Volume2 aria-hidden className='size-4' /> : <VolumeX aria-hidden className='size-4' />}
       Sound {on ? 'on' : 'off'}

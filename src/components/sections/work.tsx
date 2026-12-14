@@ -230,7 +230,7 @@ export function Work() {
   }, [])
 
   return (
-    <section id='work' aria-labelledby='work-title' className='bg-blueprint-deep text-chalk relative overflow-hidden py-24 sm:py-32'>
+    <section id='work' data-sb-theme='blueprint' data-sb-label='Work' aria-labelledby='work-title' className='bg-blueprint-deep text-chalk relative overflow-hidden py-24 sm:py-32'>
       <div aria-hidden className='bp-grid pointer-events-none absolute inset-0 opacity-60' />
       <div className='relative mx-auto max-w-[1500px] px-5 sm:px-10 lg:px-[clamp(48px,5.9vw,112px)]'>
         <div className='grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end'>
@@ -252,7 +252,7 @@ export function Work() {
         ref={viewport}
         data-cursor-label={canDrag ? 'Drag' : undefined}
         data-lenis-prevent-touch
-        className={`relative mt-16 ${canDrag ? 'overflow-visible' : 'snap-x snap-mandatory overflow-x-auto'} pb-6`}
+        className={`sd-thin-scroll sd-thin-scroll--chalk relative mt-16 ${canDrag ? 'overflow-visible' : 'snap-x snap-mandatory overflow-x-auto'} pb-6`}
       >
         <motion.div
           ref={strip}

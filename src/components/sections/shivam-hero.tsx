@@ -74,7 +74,7 @@ export function ShivamHero() {
     <>
       <Preloader onReveal={played => played && setRun(r => r + 1)} />
 
-      <div id='home' ref={wrapRef} className='sd-hero bg-paper relative overflow-clip'>
+      <div id='home' data-sb-theme='paper' data-sb-label='Home' ref={wrapRef} className='sd-hero bg-paper relative overflow-clip'>
         {/* Laptops and up: the partners stand either side of the copy, drawn on the same sheet */}
         <div key={`figures-${run}`} className='pointer-events-none absolute inset-0 hidden lg:block'>
           <PartnerPortrait

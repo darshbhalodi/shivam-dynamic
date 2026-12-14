@@ -36,7 +36,7 @@ export function Footer() {
   const letters = [...WORDMARK]
 
   return (
-    <footer ref={ref} className='text-paper relative overflow-hidden bg-[#1f1b16] pt-20'>
+    <footer ref={ref} data-sb-theme='ink' className='text-paper relative overflow-hidden bg-[#1f1b16] pt-20'>
       <div className='mx-auto grid max-w-[1500px] gap-12 px-5 sm:px-10 md:grid-cols-[auto_1fr_auto] md:items-start lg:px-[clamp(48px,5.9vw,112px)]'>
         <SealMark ink='#f1ebe1' paper='#1f1b16' className='w-28 sm:w-32' title='Shivam Dynamic seal' />
         <nav aria-label='Footer'>
@@ -57,7 +57,7 @@ export function Footer() {
 
       <p
         aria-label={WORDMARK}
-        className='font-display mt-20 flex w-full justify-between px-[1vw] text-[12.4vw] leading-[0.78] font-black whitespace-nowrap select-none'
+        className='font-display mt-20 flex w-full justify-between pl-[1vw] pr-[max(1vw,30px)] text-[12vw] leading-[0.78] font-black whitespace-nowrap select-none'
       >
         {letters.map((ch, i) =>
           ch === ' ' ? (

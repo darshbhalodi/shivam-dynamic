@@ -249,7 +249,7 @@ function NotebookForm() {
 
 export function Contact() {
   return (
-    <section id='contact' aria-label='Contact' className='bg-paper relative overflow-hidden py-24 sm:py-32'>
+    <section id='contact' data-sb-theme='paper' data-sb-label='Contact' aria-label='Contact' className='bg-paper relative overflow-hidden py-24 sm:py-32'>
       <div className='mx-auto max-w-[1500px] px-5 sm:px-10 lg:px-[clamp(48px,5.9vw,112px)]'>
         <RepelHeadline />
         <Doodle kind='underline' className='text-marker -mt-2 w-[min(60vw,520px)]' delay={0.4} />

@@ -97,9 +97,10 @@ export function BlueprintShift() {
     <section
       ref={ref}
       aria-label='How we work: from sketch to blueprint'
+      data-sb-theme='auto'
       className={reduce ? 'relative' : 'relative h-[320vh]'}
     >
-      <motion.div style={{ backgroundColor: bg }} className={reduce ? 'relative' : 'sticky top-0 h-dvh overflow-hidden'}>
+      <motion.div data-sb-bg style={{ backgroundColor: bg }} className={reduce ? 'relative' : 'sticky top-0 h-dvh overflow-hidden'}>
         <motion.div aria-hidden className='ruled absolute inset-0' style={{ opacity: ruledOpacity }} />
         <motion.div aria-hidden className='bp-grid absolute inset-0' style={{ opacity: gridOpacity }} />
 

@@ -152,7 +152,7 @@ export function About() {
   const rotate = useTransform(scrollYProgress, [0, 1], [-90, 270])
 
   return (
-    <section id='about' ref={ref} aria-label='About the founders' className='bg-paper relative overflow-hidden pt-16 pb-28 sm:pt-24'>
+    <section id='about' data-sb-theme='paper' data-sb-label='About' ref={ref} aria-label='About the founders' className='bg-paper relative overflow-hidden pt-16 pb-28 sm:pt-24'>
       <div className='mx-auto max-w-[1200px] px-5 sm:px-10'>
         <div className='flex flex-col items-center text-center'>
           <motion.div style={{ rotate }} className='w-28 sm:w-36'>

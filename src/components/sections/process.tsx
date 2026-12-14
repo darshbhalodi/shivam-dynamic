@@ -101,7 +101,7 @@ function PinnedTrack() {
   })
 
   return (
-    <section ref={ref} aria-labelledby='process-title' className='bg-paper relative h-[420vh]'>
+    <section ref={ref} data-sb-theme='paper' data-sb-label='Process' aria-labelledby='process-title' className='bg-paper relative h-[420vh]'>
       <div className='sticky top-0 flex h-dvh flex-col overflow-hidden'>
         <div className='mx-auto w-full max-w-[1500px] px-[clamp(48px,5.9vw,112px)] pt-[12vh]'>
           <p className='text-label text-sm'>How a project runs</p>
@@ -149,7 +149,7 @@ function StackedSteps() {
   useMotionValueEvent(scrollYProgress, 'change', v => setReached(Math.ceil(v * 5 + 0.15)))
 
   return (
-    <section aria-labelledby='process-title-m' className='bg-paper relative px-5 py-24 sm:px-10'>
+    <section data-sb-theme='paper' data-sb-label='Process' aria-labelledby='process-title-m' className='bg-paper relative px-5 py-24 sm:px-10'>
       <p className='text-label text-sm'>How a project runs</p>
       <h2 id='process-title-m' className='font-display mt-2 text-[clamp(2.6rem,9vw,4.4rem)] leading-[0.9] font-black'>
         From first call to launch day.

@@ -95,7 +95,7 @@ function StatItem({ stat, index }: { stat: Stat; index: number }) {
 /** The studio in four numbers, rolling like an odometer, each ringed in pen. */
 export function Stats() {
   return (
-    <section aria-label='Shivam Dynamic in numbers' className='bg-paper relative overflow-x-clip py-24 sm:py-28'>
+    <section data-sb-theme='paper' aria-label='Shivam Dynamic in numbers' className='bg-paper relative overflow-x-clip py-24 sm:py-28'>
       <TornEdge color='#f1ebe1' seed={23} />
       <div className='relative mx-auto grid max-w-[1400px] grid-cols-2 gap-x-6 gap-y-14 px-5 sm:px-10 lg:grid-cols-4'>
         {STATS.map((stat, index) => (
