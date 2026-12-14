@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f1ebe1;
+  --color-paper-deep: #e6dccb;
+  --color-ink: #1f1b16;
+  --color-muted: #4b433a;
+  --color-label: #a27b54;
+  --color-marker: #ffae21;
+  --color-blueprint: #1b3a8c;
+  --color-blueprint-deep: #142c6b;
+  --color-grid: #4f74d8;
+  --color-chalk: #eef2ff;
+
+  --font-mono: var(--font-courier), 'Courier New', ui-monospace, monospace;
+  --font-display: var(--font-shoulders), 'Arial Narrow', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Henry names 'Courier Prime' literally; point it at the self-hosted copy next/font serves */
+.nb-root {
+  --font-nb-mono: var(--font-courier), 'Courier New', ui-monospace, monospace !important;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Blueprint grid: a fine 24px grid and a heavier 120px grid, like drafting film */
+.bp-grid {
+  background-image:
+    linear-gradient(to right, rgb(79 116 216 / 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(79 116 216 / 0.55) 1px, transparent 1px),
+    linear-gradient(to right, rgb(79 116 216 / 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(79 116 216 / 0.22) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}
+
+/* Ruled notebook lines with a margin rule */
+.ruled {
+  background-image:
+    linear-gradient(to right, transparent 63px, rgb(207 95 76 / 0.35) 63px, rgb(207 95 76 / 0.35) 64px, transparent 64px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgb(150 170 210 / 0.35) 31px 32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Phones: Henry's greeting and five links don't fit one row, so the links drop to their own line */
+@media (max-width: 639px) {
+  .nb-root .nb-nav-row {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .nb-root .nb-nav ul {
+    gap: 1.15rem;
+  }
+}
+
+/* Tablets: drop the keyboard hints and tighten the gaps so all five links fit beside the greeting */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .nb-root .nb-key {
+    display: none;
+  }
+
+  .nb-root .nb-nav ul {
+    gap: 1.6rem;
+  }
+}
+
+/* ---------------------------------------------------------------- hero: partners either side, copy centred */
+
+/* The partners are drawn on the hero's own sheet, behind Henry's copy, so the paper lives on the wrapper */
+.sd-hero .nb-paper {
+  background-color: transparent;
+}
+
+@media (min-width: 1024px) {
+  .sd-hero .nb-body > div {
+    width: min(38vw, 46rem);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .sd-hero .nb-label,
+  .sd-hero .nb-actions,
+  .sd-hero .nb-status {
+    justify-content: center;
+  }
+
+  .sd-hero .nb-lede {
+    margin-inline: auto;
+  }
+
+  .sd-hero .nb-title {
+    font-size: clamp(1.6rem, 0.4rem + 2.4vw, 3.5rem);
+  }
+
+  /* The typed greeting starts centred over the headline, then docks into the nav */
+  .sd-hero .nb-greeting-intro {
+    left: 0;
+    right: 0;
+    width: max-content;
+    margin-inline: auto;
+  }
+}
