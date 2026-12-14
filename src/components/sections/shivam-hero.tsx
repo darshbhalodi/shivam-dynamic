@@ -133,7 +133,7 @@ export function ShivamHero() {
         />
 
         {/* Phones and tablets: the pair side by side, tap a sketch to see the photo */}
-        <div id='about' className='nb-paper relative isolate px-3 pb-16 sm:px-10 lg:hidden' style={{ '--nb-grain': 0.45 } as React.CSSProperties}>
+        <div className='nb-paper relative isolate px-3 pb-16 sm:px-10 lg:hidden' style={{ '--nb-grain': 0.45 } as React.CSSProperties}>
           <div className='relative grid grid-cols-2 gap-2 pt-6 sm:gap-8'>
             <PartnerPortrait partner={DARSH_FIG} side='left' reveal='tap' play={docked} delay={0.2} />
             <PartnerPortrait partner={AYUSH_FIG} side='right' reveal='tap' play={docked} delay={0.45} stamp />
