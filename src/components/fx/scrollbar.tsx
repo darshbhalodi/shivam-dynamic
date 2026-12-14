@@ -23,6 +23,7 @@ const MIN_THUMB_COMPACT = 56
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
 function scrollToY(top: number, immediate: boolean) {
+  if (document.documentElement.classList.contains('sd-locked')) return
   if (window.__lenis) window.__lenis.scrollTo(top, immediate ? { immediate: true, force: true } : { duration: 1.2, force: true })
   else window.scrollTo({ top, behavior: immediate ? 'auto' : 'smooth' })
 }

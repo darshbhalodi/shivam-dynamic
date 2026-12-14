@@ -1,5 +1,6 @@
 'use client'
 
+import { setScrollLock } from '@/components/smooth-scroll'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { SealMark } from '@/components/seal-mark'
@@ -45,6 +46,7 @@ export function Preloader({ onReveal }: { onReveal: (played: boolean) => void })
     const seen = sessionStorage.getItem(SEEN_KEY) === '1'
 
     if (reduce || seen) {
+      setScrollLock('preloader', false)
       setPhase('gone')
       reveal(false)
       return
@@ -52,7 +54,7 @@ export function Preloader({ onReveal }: { onReveal: (played: boolean) => void })
 
     sessionStorage.setItem(SEEN_KEY, '1')
     setPhase('draw')
-    document.documentElement.style.overflow = 'hidden'
+    setScrollLock('preloader', true)
 
     const counter = animate(count, 100, { duration: RUN, ease: [0.45, 0, 0.2, 1] })
     const timer = window.setTimeout(() => setPhase('leave'), RUN * 1000 + 120)
@@ -62,6 +64,7 @@ export function Preloader({ onReveal }: { onReveal: (played: boolean) => void })
     window.addEventListener('pointerdown', skip, { once: true })
 
     return () => {
+      setScrollLock('preloader', false)
       counter.stop()
       clearTimeout(timer)
       window.removeEventListener('keydown', skip)
@@ -72,7 +75,7 @@ export function Preloader({ onReveal }: { onReveal: (played: boolean) => void })
 
   useEffect(() => {
     if (phase !== 'leave') return
-    document.documentElement.style.overflow = ''
+    setScrollLock('preloader', false)
     reveal(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase])

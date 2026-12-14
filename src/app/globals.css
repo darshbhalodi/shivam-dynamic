@@ -330,3 +330,13 @@ html.sd-scrollbar::-webkit-scrollbar {
     transition: none;
   }
 }
+
+/* Scroll held while the preloader or the hero intro plays */
+html.sd-locked,
+html.sd-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.sd-locked body {
+  touch-action: none;
+}
